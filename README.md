@@ -1,9 +1,17 @@
-# Port Status Checker
+# Email Risk Analyzer
 
-A simple Python program that checks whether a TCP port on a host is open or closed.
+A beginner-friendly Python program that checks pasted email content for common warning signs that may appear in phishing or scam messages.
+
+## Features
+- Detects urgent or pressure-based wording.
+- Finds links included in the email.
+- Flags possible requests for sensitive information, such as passwords, OTPs, PINs, and card details.
+- Checks for common suspicious phrases.
+- Gives a simple Low, Medium, or High risk result with warnings.
 
 ## Requirements
 - Python 3
+- No external packages are required.
 
 ## How to run
 1. Open this folder in Visual Studio Code.
@@ -11,16 +19,14 @@ A simple Python program that checks whether a TCP port on a host is open or clos
 3. Run:
 
    ```bash
-   python port_checker.py
+   python email_risk_analyzer.py
    ```
 
-4. Enter an IP address or hostname.
-5. Enter a port number between 1 and 65535.
+4. Paste the email content into the terminal.
+5. Press Enter on a blank line to start the analysis.
 
 ## How it works
-The program uses Python's built-in `socket` module to attempt a TCP connection. If the connection succeeds, the port is reported as open. Otherwise, it is reported as closed or not reachable.
+The program uses Python string checks and regular expressions to look for selected suspicious words and web links. It adds points for detected patterns and uses the total score to assign a risk level.
 
-The result can depend on the target host, network connection, firewall rules, and whether a service is listening on that port.
-
-## Important
-Only check systems and networks that you own or have permission to test. A failed connection does not always prove that a port is closed; a firewall or network issue may block the connection.
+## Important note
+This is an educational demonstration using simple rules. It does not verify sender identity, inspect link destinations, or guarantee that an email is safe. A legitimate email can contain flagged words or links, and a sophisticated phishing email may avoid these patterns. Do not paste real passwords, OTPs, or private information into the program. Only analyze content you are authorized to use.
